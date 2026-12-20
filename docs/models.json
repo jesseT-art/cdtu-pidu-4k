@@ -1,0 +1,30 @@
+{
+  "architecture": {
+    "name": "成都工业学院 · 郫都校区 · 建筑",
+    "groups": 13,
+    "trees": 0,
+    "furnishings": 0,
+    "triangles": 674098,
+    "uniqueTriangles": 674098,
+    "positions": 1372434,
+    "bytes": 64279800,
+    "objects": 95,
+    "meshes": 81,
+    "images": 124,
+    "materials": 125
+  },
+  "landscape": {
+    "name": "成都工业学院 · 郫都校区 · 全景",
+    "groups": 36,
+    "trees": 3933,
+    "furnishings": 8606,
+    "triangles": 1995830,
+    "uniqueTriangles": 679928,
+    "positions": 1385006,
+    "bytes": 69175004,
+    "objects": 12657,
+    "meshes": 152,
+    "images": 127,
+    "materials": 180
+  }
+}

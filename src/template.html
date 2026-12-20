@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1b363f">
+<meta name="description" content="从弘毅广场出发，穿过花境与林荫道，走上九洲湖的白栏小桥。用手机摇杆走遍 41 处地点，查看十组建筑近景和横竖屏 4K 图集。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="郫都漫游">
+<meta property="og:title" content="成都工业学院 · 郫都校区 4K 三维漫游">
+<meta property="og:description" content="从弘毅广场走到九洲湖。用摇杆自由探索、切换光影，近看门廊、连廊和看台。">
+<meta property="og:image" content="https://cdtu-pidu-walk-1913.jesse-if.chatgpt.site/campus.jpg?v=4k2">
+<meta property="og:image:width" content="3840">
+<meta property="og:image:height" content="2160">
+<meta property="og:image:alt" content="从校园正门俯瞰弘毅广场与图书馆的三维模型">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='0' y='0' width='64' height='64' rx='14' fill='%23193642'/%3E%3Cpath d='M6 51V25H20V15H44V25H58V51M8 53H56M25 48V36H39V48M32 14V6H42V10H32' stroke='%23fff5d8' stroke-width='3' fill='none'/%3E%3Ccircle cx='32' cy='25' r='6' fill='%23ffcc60'/%3E%3C/svg%3E">
+<link rel="manifest" href="./campus.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<title>成都工业学院 · 郫都校区 4K 三维漫游</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="stage">
+<canvas id="world" aria-label="成都工业学院郫都校区三维场景"></canvas>
+<div id="veil"></div>
+<section id="hud" aria-label="自由漫游" hidden>
+ <div class="shade"></div>
+ <div id="where">
+  <button id="mini" title="校园地图  M" aria-label="打开校园地图">
+   <canvas id="radar" width="340" height="340"></canvas>
+   <span class="mapGlyph dark" data-i="map"></span>
+  </button>
+  <button id="location" aria-label="查看当前位置和校园地图">
+   <span class="siteTitle">成都工业学院<span class="dot">·</span>郫都校区</span>
+   <strong><i data-i="pin"></i><span id="placeName">弘毅广场</span><i data-i="right"></i></strong>
+  </button>
+ </div>
+ <div id="utilities" class="row">
+   <button data-i="movie" class="pill dark" id="watch" title="自动导览  T"><span>导览</span></button>
+   <button data-i="eye" class="circle dark" id="view" title="切换视角  V" aria-label="切换视角"></button>
+   <button data-i="menu" class="circle dark" id="more" title="漫游设置  Esc" aria-label="漫游设置"></button>
+ </div>
+ <div id="target" class="row dark" hidden>
+   <button id="routeInfo" aria-label="在地图查看路线"><i data-i="direction"></i><span></span><b></b></button>
+   <button id="autoWalk" aria-pressed="false">自动走</button>
+   <button id="stopRoute" aria-label="结束引导" data-i="close"></button>
+ </div>
+ <div id="pad"><button id="stick" aria-label="移动摇杆" title="拖动摇杆移动">
+   <svg viewBox="-60 -60 120 120" fill="none"><circle r="57" stroke="currentColor" stroke-width="1.8"/><circle r="33" stroke="currentColor" stroke-width=".8" opacity=".55"/>
+    <path d="M-6-44 0-49 6-44M-6 44 0 49 6 44M44-6 49 0 44 6M-44-6-49 0-44 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+   </svg>
+   <span id="nub"></span>
+ </button></div>
+ <div class="actions">
+   <button id="run" class="action dark" aria-label="切换奔跑" title="切换奔跑  Shift" aria-pressed="false"><i data-i="run"></i><span>奔跑</span></button>
+   <button id="jump" class="action dark" aria-label="跳跃" title="跳跃  空格"><i data-i="jump"></i><span>跳跃</span></button>
+ </div>
+ <div id="tips">
+   <span class="forTouch"><i data-i="hand"></i>左手移动 · 右侧滑动转向</span>
+   <span class="forMouse"><kbd>W A S D</kbd> 移动 <i data-i="mouse"></i> 拖动转向 <kbd>空格</kbd> 跳跃</span>
+ </div>
+ <button id="lic" aria-label="地图数据与模型说明">© OpenStreetMap</button>
+</section>
+<section id="guided" hidden aria-label="校园导览">
+ <div class="shade"></div>
+ <div id="tourTag" class="glassText"><small>成都工业学院　/　郫都校区</small><strong id="tourName"></strong><span id="tourNote"></span></div>
+ <button class="circle dark close" id="end" data-i="close" aria-label="退出导览"></button>
+ <div class="tourBar">
+  <div class="tourBtns row"><button id="prev" data-i="left" class="circle dark" aria-label="上一个地点"></button>
+   <button id="pause" data-i="pause" class="circle dark" aria-label="暂停导览"></button>
+   <button id="next" data-i="right" class="circle dark" aria-label="下一个地点"></button>
+   <button id="land" data-i="walk" class="pill yellow">到这里漫游</button></div>
+  <div class="steps row"><span id="stepCount"></span><div id="tourLine"><div></div></div></div>
+ </div>
+</section>
+<section id="lens" hidden aria-label="三维建筑近景">
+ <div class="shade"></div>
+ <div class="lensTitle">
+  <div class="lensIndex">建筑近景 <span id="lensNo"></span></div>
+  <h2 id="lensName" aria-live="polite"></h2>
+  <button class="dark" id="colours" aria-expanded="false" aria-controls="samples"></button>
+ </div>
+ <button id="exitLens" data-i="close" class="circle dark" aria-label="退出建筑近景"></button>
+ <section id="samples" class="scroller" hidden>
+  <header><h3>照片取色</h3><button id="closeSamples" class="circle subtle" data-i="close" aria-label="收起参考"></button></header>
+  <p id="lensCaption"></p>
+  <div id="swatchList"></div>
+  <div class="toneNote">色样来自公开照片，含拍摄时的光照与白平衡。切换时段可观察模型在不同光线下的颜色。</div>
+  <a id="lensRef" target="_blank" rel="noopener noreferrer">查看实景来源 ↗</a>
+ </section>
+ <div class="lensScale dark">
+  <button data-i="plus" id="plusLens" aria-label="放大"></button><output id="focal">1.0×</output>
+  <button data-i="minus" id="minusLens" aria-label="缩小"></button><button data-i="refresh" id="restoreLens" aria-label="复位构图和光照"></button>
+ </div>
+ <div id="lightOptions" hidden aria-label="选择光照"></div>
+ <div class="lensNav row">
+  <button id="prevLens" data-i="left" aria-label="上一个机位" class="circle dark"></button>
+  <button id="nextLens" data-i="right" aria-label="下一个机位" class="circle dark"></button>
+  <button id="lightLens" aria-expanded="false" aria-controls="lightOptions" class="pill dark"></button>
+  <button id="captureLens" title="拍照" data-i="camera" class="circle dark" aria-label="拍摄近景"></button>
+  <button id="walkLens" class="pill yellow" data-i="walk">在此漫游</button>
+ </div>
+</section>
+<section id="photo" aria-label="相机" hidden>
+ <div class="frame"></div>
+ <button id="endPhoto" class="circle dark close" data-i="close" aria-label="退出相机"></button>
+ <button id="snap" title="拍照" aria-label="拍照"></button>
+ <button id="self" class="circle dark" data-i="user" aria-label="显示或隐藏人物"></button>
+</section>
+<section id="dialog" hidden>
+ <article id="atlas" class="sheet" hidden aria-label="校园地图">
+  <header><div><small class="eyebrow">成都工业学院　/　郫都校区</small><h2>校园地图</h2></div>
+   <span id="marks"></span><button id="dormsOnly" class="subtle" aria-pressed="false" title="查看全部宿舍">宿舍区</button><button data-i="close" class="close circle subtle" aria-label="关闭地图"></button></header>
+  <div id="mapBody">
+   <div id="mapSpace">
+    <canvas id="plan" aria-label="校园平面图，可拖动和缩放"></canvas>
+    <div id="mapButtons">
+     <button data-i="cross" id="locate" aria-label="我的位置" title="我的位置"></button>
+     <button data-i="fit" id="fit" aria-label="全校地图" title="全校地图"></button>
+     <button data-i="plus" id="zoomIn" aria-label="放大"></button>
+     <button data-i="minus" id="zoomOut" aria-label="缩小"></button>
+    </div>
+    <div id="uncertain" hidden>* 楼号推定</div>
+    <div id="mapSource"><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a target="_blank" rel="noopener" href="https://openfreemap.org/">OpenFreeMap</a> · <a target="_blank" rel="noopener" href="https://openmaptiles.org/">© OpenMapTiles</a></div>
+   </div>
+   <div id="locations">
+    <label id="search"><i data-i="find"></i><input id="query" type="search" placeholder="搜索地点" aria-label="搜索地点" autocomplete="off" maxlength="32"><button id="clear" hidden data-i="close" aria-label="清除搜索"></button></label>
+    <div id="results" class="scroller"></div>
+    <article id="card">
+     <div class="row"><h3 id="cardPlace"></h3><span id="category"></span><span id="distance"></span></div>
+     <p class="scroller" id="note"></p>
+     <div class="row">
+      <button id="route" class="base subtle" data-i="route">带我走</button>
+      <button id="warp" class="base yellow" data-i="pin">直接前往</button>
+     </div>
+    </article>
+   </div>
+  </div>
+ </article>
+ <article id="menu" class="sheet" hidden aria-label="漫游设置">
+   <header><div><small class="eyebrow">成都工业学院　/　郫都校区</small><h2>漫游设置</h2></div><button data-i="close" class="close circle subtle" aria-label="关闭设置"></button></header>
+   <div id="settings" class="scroller">
+    <div class="option"><h4>观察视角</h4>
+     <div class="row seg" id="views"><button data-i="walk">第三人称</button><button data-i="eye">第一人称</button><button data-i="fly">自由飞行</button></div></div>
+    <div class="option"><h4>校园时光</h4>
+     <div class="row" id="times"><button data-i="sun">晴日</button><button data-i="sunset">黄昏</button><button data-i="moon">夜晚</button><button data-i="cloud">阴天</button><button data-i="noon">午后</button></div></div>
+    <div class="option"><h4>画面质量 <output id="pixels"></output></h4><div id="quality" class="row seg"><button>1080p</button><button>1440p</button><button class="sel">4K</button></div><p id="pixelAdvice" role="status" hidden></p></div>
+    <div class="row functions">
+     <button data-i="camera" id="camera">拍照</button>
+     <button data-i="photos" id="photos">图集</button>
+     <button data-i="soundOff" id="audio">环境音</button>
+     <button data-i="expand" id="expand">全屏</button>
+     <button data-i="share" id="share">分享</button>
+    </div>
+    <button id="nearby" aria-label="浏览十组建筑近景与实景参考">
+     <span class="tonePreview" aria-hidden="true"><i></i><i></i><i></i></span>
+     <span class="nearTitle">建筑近景<small>10 个机位 · 变焦、换光与实景取色</small></span>
+     <span class="nearUhd">4K</span><span data-i="right" aria-hidden="true"></span>
+    </button>
+    <p class="help forTouch">拖动左下角摇杆移动，右手滑动环顾四周，双指捏合拉近或拉远。点击小地图选择地点，点击“带我走”可查看路线，再点“自动走”即可沿路线前进。</p>
+    <p class="help forMouse">WASD 或方向键移动，拖动画面转向，滚轮调节距离。按住 Shift 奔跑，空格跳跃，V 切换视角，M 打开地图，P 拍照。地图中选择“带我走”后可开启自动行走。</p>
+    <div class="row bottom"><button id="home" data-i="home">回到 1 号门</button><button data-i="info" id="about">模型说明与资料</button></div>
+   </div>
+ </article>
+ <article id="credits" class="sheet" hidden>
+  <header><div><small class="eyebrow">校园三维漫游</small><h2>关于这个模型</h2></div><button data-i="close" class="close circle subtle" aria-label="关闭说明"></button></header>
+  <div class="scroller creditText">
+   <p>成都工业学院郫都校区位于成都市郫都区中信大道二段 1 号。本作品以公开校园图、建筑照片和开放地图为依据，供在线游览使用。</p>
+   <p>场景按校园中轴线建立局部米制坐标。建筑高度、门窗、树木、室外设施和部分新建楼群为近似表现，不含室内空间。场内路线只用于虚拟漫游，请以现场指示和学校最新公告为准。</p>
+   <h4>位置和时间</h4>
+   <p>校区轮廓、路网与水岸使用开放地图。对照学校入学指南和 2025 年 4 月 30 日拍摄的高分辨率影像，调整了宿舍院落、桥梁、教学楼和运动场。该影像所在的图层发布于 2026 年，拍摄日期以底片元数据为准。</p>
+   <p>一至六舍的位置来自校园图。地图以星号标记楼号尚待核实的两组宿舍。2021 年和 2023 年的卫星影像显示，田径场旁的红顶院落和路对面的浅色楼群有先后。七舍、八舍的楼号据此结合工程资料推定。2026 年 12 月 16 日的 Sentinel-2 影像约为每像素 10 米，只用来核对建筑群变化。出入口、店铺、门牌、绿化、雕塑和校外街景按游览需要作了简化。</p>
+   <h4>色彩与画质</h4>
+   <p>“建筑近景”提供十组渲染和实景出处。图书馆门廊、礼堂、允明楼、游泳池、甲工楼和学生活动中心等处按多角度照片重绘。六舍参照临湖近照。运动场与后方斜翼参考 2025 年毕业典礼和 2026 年春季双选会照片。七舍、食堂等缺少可靠近照的位置，墙色和材质为估计。</p>
+   <p>近景色块概括照片里的明暗和色相。拍摄季节、天气与曝光会影响观感，不能作为工程色号。实时画面用现场景观模型生成环境反射，光影会随视角和时段变化。4K 档以 3840 × 2160 为基准，适配横竖屏，实际渲染尺寸在设置里显示。</p>
+   <h4>地图数据</h4>
+   <p>© OpenStreetMap contributors，来源为 OpenFreeMap 与 © OpenMapTiles。所用开放地图及相应的衍生数据按 <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> 提供。</p>
+   <button id="getGeo" data-i="save" class="base subtle">下载地图数据</button>
+   <h4>校园资料与地图来源</h4>
+   <div id="sources"></div>
+   <h4>图形引擎</h4><p>使用 Three.js r172 实时渲染。建筑与人物为程序建模，天空、地表与部分植被使用 <a target="_blank" rel="noopener" href="https://polyhaven.com/">Poly Haven</a> 的 CC0 素材。校园名称用于标识游览对象。本项目为独立制作，非校方官方应用。</p>
+   <details><summary>Three.js MIT License</summary><p id="license"></p></details>
+  </div>
+ </article>
+ <article id="shareCard" class="sheet" hidden>
+  <header><h2>分享校园</h2><button class="close circle subtle" data-i="close" aria-label="关闭分享"></button></header>
+  <div class="scroller sharing">
+   <div id="qrCode"></div><strong>成都工业学院 · 郫都校区</strong><p>扫描二维码进入三维校园</p>
+   <input id="url" readonly aria-label="公开链接">
+   <div class="row"><button class="base subtle" id="copy" data-i="copy">复制链接</button><button class="base yellow" id="send" data-i="share">分享</button></div>
+  </div>
+ </article>
+ <article id="album" class="sheet" hidden>
+   <header><div><small class="eyebrow" id="photoSize"></small><h2>校园留影</h2></div><button data-i="close" class="close circle subtle" aria-label="返回相机"></button></header>
+   <div class="scroller">
+    <img id="snapshot" alt="校园三维场景照片">
+    <p>手机可长按图片保存，也可使用下方按钮。</p>
+    <div class="row"><button class="base subtle" id="download" data-i="save">保存照片</button><button class="base yellow" id="sendPhoto" data-i="share">分享照片</button></div>
+   </div>
+ </article>
+</section>
+<section id="lite" hidden aria-label="校园图集">
+  <div id="liteWorld"></div><img draggable="false" id="liteImage" alt="校园三维渲染图"><div class="shade"></div>
+  <div id="liteHeader" class="row">
+   <div><button id="series" aria-label="切换图集"><strong>校园图集</strong><span data-i="photos"></span></button><span id="liteCount"></span></div>
+   <button id="retry" class="pill dark">进入三维</button><button class="circle dark" id="liteExit" data-i="close" aria-label="退出图集" hidden></button>
+  </div>
+  <div id="liteLoading" hidden>载入 4K 图</div>
+  <div class="liteFoot">
+   <span id="reason" hidden></span>
+   <h1 id="liteTitle" aria-live="polite"></h1>
+   <a id="reference" target="_blank" rel="noopener noreferrer" hidden><span id="tones"></span><span>实景参考 ↗</span></a>
+   <p id="liteDesc"></p>
+   <div class="row">
+    <button data-i="left" class="circle dark" id="liteBack" aria-label="上一张"></button>
+    <button data-i="right" class="circle dark" id="liteNext" aria-label="下一张"></button>
+    <button id="fitPhoto" class="circle dark" aria-label="显示整张图片"></button>
+    <button data-i="map" id="liteMap" class="pill yellow">校园地图</button>
+   </div>
+  </div>
+  <button id="liteCredits">© OpenStreetMap · 模型说明</button>
+</section>
+<div id="toast" role="status"></div>
+<div id="cover">
+ <div class="loading">
+  <svg class="emblem" viewBox="0 0 240 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M6 93H234M36 92V46H89V28H151V46H204V92M89 46V92M151 46V92M36 47L43 39H89M151 39H197L204 47M91 28L98 21H142L149 28M120 21V4M121 5H136V12H121M103 91V66H137V91M99 66H141M110 66V92M130 66V92M120 66V92M99 36V60M141 36V60M155 79H213V93M85 79H27V93M48 50V79M60 50V79M72 50V79M168 50V79M180 50V79M192 50V79M37 60H84M37 69H84M156 60H203M156 69H203"/>
+   <circle cx="120" cy="45" r="10"/><path d="M120 38V45L126 48"/>
+  </svg>
+  <strong>成都工业学院</strong><span>郫都校区 · 3D 漫游</span>
+  <div id="trackLoad"><div></div></div>
+  <small id="progress">正在布置校园</small>
+  <button id="earlyPhotos" type="button" hidden>先看 4K 图集</button>
+  <noscript>请在浏览器中启用 JavaScript 后重新打开。</noscript>
+ </div>
+</div>
+</main>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
+

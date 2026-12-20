@@ -1,0 +1,465 @@
+{
+  "method": "图像按公开版本解码到 sRGB，每个矩形按通道取排序后的上中位数。坐标从左上角起算，依次为横坐标、纵坐标、宽度和高度，单位为原图像素。照片色样包含光照、玻璃反射、压缩和白平衡影响。三维材质的基础色结合几何、遮挡和着色器校准，不等同于这些显示色值。",
+  "records": [
+    {
+      "id": "libdoor",
+      "name": "图书馆门廊",
+      "reference": "图书馆正门 · 门廊近照",
+      "article": "https://so1.360tres.com/t01565c9254b548b71c.jpg",
+      "photo": "https://so1.360tres.com/t01565c9254b548b71c.jpg",
+      "width": 1200,
+      "height": 800,
+      "samples": [
+        {
+          "part": "门柱",
+          "rect": [
+            131,
+            128,
+            109,
+            90
+          ],
+          "sRGB": "#b6a687"
+        },
+        {
+          "part": "嵌板",
+          "rect": [
+            139,
+            260,
+            64,
+            285
+          ],
+          "sRGB": "#935e2c"
+        },
+        {
+          "part": "金属挑檐",
+          "rect": [
+            321,
+            175,
+            507,
+            49
+          ],
+          "sRGB": "#adb4c9"
+        },
+        {
+          "part": "入口玻璃",
+          "rect": [
+            321,
+            430,
+            95,
+            83
+          ],
+          "sRGB": "#323933"
+        }
+      ]
+    },
+    {
+      "id": "sixlake",
+      "name": "六舍 · 临湖一侧",
+      "reference": "中国教育在线 · 礼堂、允明楼、游泳池和六舍实景",
+      "article": "https://www.eol.cn/e_gx/df/sichuan/2019wddx_cdgyxy/index.shtml",
+      "photo": "https://www.eol.cn/e_gx/df/sichuan/2019wddx_cdgyxy/images/4.jpg",
+      "width": 950,
+      "height": 450,
+      "samples": [
+        {
+          "part": "端墙",
+          "rect": [
+            317,
+            131,
+            37,
+            91
+          ],
+          "sRGB": "#dbe6f0"
+        },
+        {
+          "part": "连廊阴影",
+          "rect": [
+            267,
+            150,
+            28,
+            8
+          ],
+          "sRGB": "#687183"
+        },
+        {
+          "part": "楼梯间",
+          "rect": [
+            190,
+            135,
+            42,
+            9
+          ],
+          "sRGB": "#d2acb7"
+        },
+        {
+          "part": "檐口",
+          "rect": [
+            382,
+            34,
+            49,
+            10
+          ],
+          "sRGB": "#6c93c8"
+        }
+      ]
+    },
+    {
+      "id": "eastwing",
+      "name": "新公寓 · 朝操场的斜翼",
+      "reference": "中国网 · 2026 年 3 月郫都校区春季双选会",
+      "article": "https://edu.china.com.cn/2026-03/23/content_118397091.shtml",
+      "photo": "https://images.china.cn/site1000/2026-03/23/118397091_419945af-069c-4cae-8835-c8dc7f5ac0f5_batchwm.png",
+      "width": 742,
+      "height": 415,
+      "samples": [
+        {
+          "part": "楼板",
+          "rect": [
+            202,
+            5,
+            44,
+            1
+          ],
+          "sRGB": "#f0ebe9"
+        },
+        {
+          "part": "窗间墙",
+          "rect": [
+            221,
+            7,
+            2,
+            3
+          ],
+          "sRGB": "#b18b8d"
+        },
+        {
+          "part": "窗洞",
+          "rect": [
+            196,
+            7,
+            2,
+            2
+          ],
+          "sRGB": "#363231"
+        }
+      ]
+    },
+    {
+      "id": "bleachers",
+      "name": "田径场看台",
+      "reference": "中国网 · 2026 年 3 月郫都校区春季双选会",
+      "article": "https://edu.china.com.cn/2026-03/23/content_118397091.shtml",
+      "photo": "https://images.china.cn/site1000/2026-03/23/118397091_419945af-069c-4cae-8835-c8dc7f5ac0f5_batchwm.png",
+      "width": 742,
+      "height": 415,
+      "samples": [
+        {
+          "part": "膜顶下缘",
+          "rect": [
+            374,
+            41,
+            17,
+            4
+          ],
+          "sRGB": "#827b75"
+        },
+        {
+          "part": "蓝色座椅",
+          "rect": [
+            231,
+            119,
+            8,
+            5
+          ],
+          "sRGB": "#b3c2ce"
+        },
+        {
+          "part": "字母座椅",
+          "rect": [
+            225,
+            113,
+            13,
+            3
+          ],
+          "sRGB": "#dcd5ba"
+        },
+        {
+          "part": "中央座椅",
+          "rect": [
+            317,
+            116,
+            4,
+            11
+          ],
+          "sRGB": "#e2c7cb"
+        }
+      ]
+    },
+    {
+      "id": "poolentry",
+      "name": "游泳池入口",
+      "reference": "中国教育在线 · 礼堂、允明楼、游泳池和六舍实景",
+      "article": "https://www.eol.cn/e_gx/df/sichuan/2019wddx_cdgyxy/index.shtml",
+      "photo": "https://www.eol.cn/e_gx/df/sichuan/2019wddx_cdgyxy/images/3.jpg",
+      "width": 950,
+      "height": 450,
+      "samples": [
+        {
+          "part": "外墙",
+          "rect": [
+            279,
+            81,
+            74,
+            26
+          ],
+          "sRGB": "#afafae"
+        },
+        {
+          "part": "格窗",
+          "rect": [
+            523,
+            150,
+            86,
+            55
+          ],
+          "sRGB": "#555e55"
+        },
+        {
+          "part": "道面",
+          "rect": [
+            442,
+            387,
+            121,
+            20
+          ],
+          "sRGB": "#b0ab9c"
+        }
+      ]
+    },
+    {
+      "id": "clubwater",
+      "name": "学生活动中心 · 湖面视角",
+      "reference": "学生活动中心 · 湖侧照片",
+      "article": "https://so1.360tres.com/t01013c8f833edf30cc.jpg",
+      "photo": "https://so1.360tres.com/t01013c8f833edf30cc.jpg",
+      "width": 1200,
+      "height": 739,
+      "samples": [
+        {
+          "part": "山墙",
+          "rect": [
+            404,
+            363,
+            21,
+            29
+          ],
+          "sRGB": "#c2c2c2"
+        },
+        {
+          "part": "屋面",
+          "rect": [
+            312,
+            329,
+            44,
+            11
+          ],
+          "sRGB": "#676767"
+        },
+        {
+          "part": "凸窗玻璃",
+          "rect": [
+            451,
+            372,
+            57,
+            19
+          ],
+          "sRGB": "#526a61"
+        }
+      ]
+    },
+    {
+      "id": "jiafins",
+      "name": "甲工楼遮阳板",
+      "reference": "川观新闻 · 110 周年校庆与校园风光",
+      "article": "https://cbgc.scol.com.cn/news/4146521",
+      "photo": "https://cbgccdn.thecover.cn/7085_1682588292000.jpg-cgwapimg.jpg",
+      "width": 1700,
+      "height": 1133,
+      "samples": [
+        {
+          "part": "遮阳板",
+          "rect": [
+            712,
+            268,
+            11,
+            101
+          ],
+          "sRGB": "#e6e8e7"
+        },
+        {
+          "part": "金属折边",
+          "rect": [
+            755,
+            472,
+            7,
+            51
+          ],
+          "sRGB": "#e8e9e7"
+        },
+        {
+          "part": "底层红墙",
+          "rect": [
+            676,
+            784,
+            154,
+            50
+          ],
+          "sRGB": "#571d0e"
+        }
+      ]
+    },
+    {
+      "id": "yunglass",
+      "name": "允明楼入口",
+      "reference": "中国教育在线 · 礼堂、允明楼、游泳池和六舍实景",
+      "article": "https://www.eol.cn/e_gx/df/sichuan/2019wddx_cdgyxy/index.shtml",
+      "photo": "https://www.eol.cn/e_gx/df/sichuan/2019wddx_cdgyxy/images/2.jpg",
+      "width": 950,
+      "height": 450,
+      "samples": [
+        {
+          "part": "门楣",
+          "rect": [
+            307,
+            209,
+            35,
+            34
+          ],
+          "sRGB": "#dcd6d3"
+        },
+        {
+          "part": "窗带",
+          "rect": [
+            359,
+            197,
+            34,
+            12
+          ],
+          "sRGB": "#a1a39e"
+        },
+        {
+          "part": "石阶",
+          "rect": [
+            431,
+            334,
+            46,
+            18
+          ],
+          "sRGB": "#7b7674"
+        },
+        {
+          "part": "侧翼红墙",
+          "rect": [
+            865,
+            153,
+            27,
+            76
+          ],
+          "sRGB": "#986d60"
+        }
+      ]
+    },
+    {
+      "id": "hallroof",
+      "name": "礼堂檐下",
+      "reference": "中国教育在线 · 礼堂、允明楼、游泳池和六舍实景",
+      "article": "https://www.eol.cn/e_gx/df/sichuan/2019wddx_cdgyxy/index.shtml",
+      "photo": "https://www.eol.cn/e_gx/df/sichuan/2019wddx_cdgyxy/images/1.jpg",
+      "width": 950,
+      "height": 450,
+      "samples": [
+        {
+          "part": "侧墙",
+          "rect": [
+            310,
+            181,
+            20,
+            116
+          ],
+          "sRGB": "#c18762"
+        },
+        {
+          "part": "檐下阴影",
+          "rect": [
+            311,
+            76,
+            55,
+            50
+          ],
+          "sRGB": "#725045"
+        },
+        {
+          "part": "挑檐",
+          "rect": [
+            392,
+            20,
+            42,
+            8
+          ],
+          "sRGB": "#f2f2f4"
+        },
+        {
+          "part": "玻璃窗",
+          "rect": [
+            461,
+            165,
+            11,
+            36
+          ],
+          "sRGB": "#83939b"
+        }
+      ]
+    },
+    {
+      "id": "gatewall",
+      "name": "一号门校名石",
+      "reference": "新浪图片 · 校门与校园街景",
+      "article": "https://k.sina.cn/article_7056302566_p1a496a1e600100rrku.html",
+      "photo": "https://k.sinaimg.cn/n/sinakd10111/150/w2000h1350/20201127/2e76-kentcvx8257456.jpg/w700d1q75cms.jpg",
+      "width": 700,
+      "height": 473,
+      "samples": [
+        {
+          "part": "校名石",
+          "rect": [
+            227,
+            344,
+            37,
+            13
+          ],
+          "sRGB": "#171619"
+        },
+        {
+          "part": "地面",
+          "rect": [
+            254,
+            405,
+            115,
+            38
+          ],
+          "sRGB": "#94928d"
+        },
+        {
+          "part": "远处主楼",
+          "rect": [
+            323,
+            277,
+            34,
+            20
+          ],
+          "sRGB": "#86857f"
+        }
+      ]
+    }
+  ]
+}

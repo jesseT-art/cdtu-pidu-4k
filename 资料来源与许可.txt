@@ -1,0 +1,131 @@
+成都工业学院 · 郫都校区　｜　资料来源与许可
+
+校区外景以三维几何体重建。图像和影片均从该模型导出，未把校方照片或卫星底图贴入场景。校名指明游览对象。本作品由个人独立制作，未经校方测绘或验收。
+
+定位资料
+学校入学须知按印刷页码查阅第 25 页。校内赛点图按 PDF 页码查阅第 5 页。部分来源为 PDF，可能需要下载后查看。影像服务的图层日期与实际拍摄日期各不相同。
+
+01  成都工业学院 · 2025 新生入学须知，第 25 页
+https://zs.cdtu.edu.cn/__local/7/0E/5F/7FB8963802EDCA90A3B2D51509A_3B947699_DAF8CD.pdf#page=15
+
+02  成都工业学院 · 校园环境与建筑实景
+https://zs.cdtu.edu.cn/_mediafile/zjczs/2016/06/16/1u37pmafy7.pdf#page=10
+
+03  第十四届蓝桥杯 · 郫都校区赛点图，第 5 页
+https://x-static.lanqiao.cn/upload/202306/courseimg/01860f23-7531-497e-be18-c63d1e64bb7e.pdf#page=5
+
+04  成都发布 · 成都高校学生公寓图集
+https://m.thepaper.cn/newsDetail_forward_24308968
+
+05  四川省财政厅 · 2024 年度成都工业学院单位决算，学生八舍
+https://czt.sc.gov.cn/scczt/c082814/2025/9/12/c829c9977717468383d7281143d91748/files/2024%E5%B9%B4%E5%BA%A6%E6%88%90%E9%83%BD%E5%B7%A5%E4%B8%9A%E5%AD%A6%E9%99%A2%E5%8D%95%E4%BD%8D%E5%86%B3%E7%AE%97.pdf#page=45
+
+06  人民网 · 中国五冶集团成都工业学院学生宿舍项目封顶
+https://sc.people.com.cn/n2/2023/0403/c345167-40362580.html
+
+07  川观新闻 · 校园鸟瞰、纪念园与甲工楼
+https://cbgc.scol.com.cn/news/3885975
+
+08  川观新闻 · 110 周年校庆与校园风光
+https://cbgc.scol.com.cn/news/4146521
+
+09  四川在线 · 九洲湖荷花
+https://sichuan.scol.com.cn/ggxw/202107/58205689.html
+
+10  校报转载 · 弘毅广场与世纪大道
+https://www.gaodun.com/caiwu/756623.html
+
+11  中国网 · 气膜馆和西肆商业街
+https://edu.china.com.cn/2023-06/25/content_89309550.shtml
+
+12  川观新闻 · 2026 年 9 月西肆足球场活动记录
+https://cbgc.scol.com.cn/news/8009269
+
+13  实训楼征名资料转载
+https://m.1zj.com/2025/xuanchuan_0116/120217.html
+
+14  四川省教育厅 · 郫都校区宿舍建设与 2023 年投用记录
+https://edu.sc.gov.cn/scedu/c100573/2024/9/2/b32b0a87e9364524a736c8bdc5d671da/files/%E6%95%99%E8%82%B2%E5%8E%85%E9%83%A8%E9%97%A8%E9%A2%84%E7%AE%97%E9%A1%B9%E7%9B%AE%E6%94%AF%E5%87%BA%E7%BB%A9%E6%95%88%E8%87%AA%E8%AF%84%E8%A1%A80913-%E5%85%AC%E5%BC%80-20240913173221432.pdf#page=55
+
+15  四川省高校后勤协会 · 三舍改造与食堂
+https://www.scgxhq.com/p/19/?StId=st_app_news_i_x638609541305575437
+
+16  成都工业学院图书馆 · 新馆楼层资料转载
+https://www.gaodun.com/caiwu/766627.html
+
+17  Esri World Imagery · Vantor，2025 年 4 月 30 日
+https://www.arcgis.com/apps/mapviewer/index.html?center=103.884,30.788&level=18&basemap=satellite
+
+18  Esri Wayback · 2026 年 12 月 17 日图层的底片日期
+https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r12/MapServer/4/query?f=json&where=1%3D1&geometry=103.8845,30.78781&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&inSR=4326&outFields=SRC_DATE,SRC_RES,SRC_ACC,NICE_DESC&returnGeometry=false
+
+19  Copernicus Sentinel-2 · 2021 年 4 月 29 日
+https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T48RUV_20210429T035111_L2A
+
+20  Copernicus Sentinel-2 · 2023 年 7 月 5 日
+https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T48RUV_20230705T034749_L2A
+
+21  Copernicus Sentinel-2 · 2024 年 8 月 23 日
+https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T48RUV_20240823T034938_L2A
+
+22  Copernicus Sentinel-2 · 2026 年 12 月 16 日
+https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2C_T48RUV_20261216T034913_L2A
+
+23  © OpenStreetMap contributors · ODbL
+https://www.openstreetmap.org/copyright
+
+24  OpenFreeMap
+https://openfreemap.org/
+
+25  © OpenMapTiles
+https://openmaptiles.org/
+
+26  中国教育在线 · 礼堂、允明楼、游泳池和六舍实景
+https://www.eol.cn/e_gx/df/sichuan/2019wddx_cdgyxy/index.shtml
+
+27  图书馆正门 · 门廊近照
+https://so1.360tres.com/t01565c9254b548b71c.jpg
+
+28  学生活动中心 · 湖侧照片
+https://so1.360tres.com/t01013c8f833edf30cc.jpg
+
+29  新浪图片 · 校门与校园街景
+https://k.sina.cn/article_7056302566_p1a496a1e600100rrku.html
+
+30  中国网 · 2026 年 3 月郫都校区春季双选会
+https://edu.china.com.cn/2026-03/23/content_118397091.shtml
+
+31  中国网 · 2025 届毕业典礼看台正面
+https://edu.china.com.cn/2025-06/24/content_117945134.shtml
+
+32  成都工业学院 · 湖岸和宿舍楼，第 18 页
+https://zs.cdtu.edu.cn/_mediafile/zjczs/2016/06/16/1u37pmafy7.pdf#page=18
+
+33  成都工业学院 · 学生活动中心，第 31 页
+https://zs.cdtu.edu.cn/_mediafile/zjczs/2016/06/16/1u37pmafy7.pdf#page=31
+
+34  校园风光图集 · 运动场和校园鸟瞰
+https://www.chinaschool.com.cn/i_region/i_23_sichuan/a_29/a_29.html
+
+地图数据
+© OpenStreetMap contributors，OpenFreeMap 与 OpenMapTiles。
+开放地图及相应衍生数据使用 ODbL 1.0，见 https://opendatacommons.org/licenses/odbl/1-0/
+本目录内的郫都校区地图数据-ODbL.json 含局部投影轮廓、建筑、路网、水系、桥面、周边环境及模型地点。可在“模型说明与资料”中获取同一份数据。2026 年 12 月 16 日的中分辨率对照使用 Copernicus Sentinel-2 数据。高分辨率屋顶对照来自 Esri World Imagery / Vantor，拍摄日期 2025 年 4 月 30 日。
+
+图形与音频
+Three.js r172 使用 MIT License，许可证全文见同目录文件。天空、地表、树皮、砖石等材质使用 Poly Haven 的 CC0 素材，裁切、调色或降采样后用于渲染。
+https://polyhaven.com/a/grass_ground
+https://polyhaven.com/a/leafy_grass
+https://polyhaven.com/a/clean_asphalt
+https://polyhaven.com/a/granite_tile
+https://polyhaven.com/a/concrete_pavement
+https://polyhaven.com/a/clay_roof_tiles_02
+https://polyhaven.com/a/concrete_wall_004
+https://polyhaven.com/a/red_bricks_04
+https://polyhaven.com/a/japanese_camphor_bark
+https://polyhaven.com/a/square_concrete_pavers
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+https://polyhaven.com/a/belfast_sunset_puresky
+https://polyhaven.com/a/kloppenheim_05
+
+其余模型、程序纹理、动画、摄影机路线、环境音和导览短片配乐由本项目生成。分享二维码由 qrcode-generator 编码。

@@ -1,0 +1,27 @@
+{
+  "name": "pidu-campus-walk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "offline": "node build.mjs --offline",
+    "test": "node tools/check.mjs && node tools/colors.cjs && node tools/open-models.mjs --check",
+    "unpack": "node tools/open-models.mjs",
+    "test-ui": "node build.mjs --test && node tools/look.cjs webkit dev closeups",
+    "cladding": "node tools/cladding.cjs && node tools/fret.cjs",
+    "reflections": "node tools/run.mjs probes 960",
+    "models": "node tools/run.mjs model",
+    "verify-models": "node tools/run.mjs importer",
+    "paths": "node tools/run.mjs nav",
+    "gallery": "node tools/run.mjs album final && node tools/run.mjs album pfinal"
+  },
+  "dependencies": {
+    "three": "0.172.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.4",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "sharp": "0.35.5",
+    "playwright": "1.62.1"
+  }
+}

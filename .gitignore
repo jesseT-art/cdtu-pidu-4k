@@ -1,0 +1,14 @@
+node_modules/
+dist/
+offline/
+build/
+reference/
+lighting/bake
+lighting/*.bin
+lighting/raw.json
+lighting/check.json
+*.log
+__pycache__/
+*.py[cod]
+.DS_Store
+._*
