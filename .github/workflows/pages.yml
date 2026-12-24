@@ -1,0 +1,70 @@
+name: Publish campus to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/configure-pages@v5
+      - run: npm ci
+      - name: Set sharing links and QR code for this build
+        run: |
+          npm install --prefix "$RUNNER_TEMP/qr" --no-save --ignore-scripts qrcode-generator@1.4.4
+          node --input-type=commonjs <<'NODE'
+          const fs = require('node:fs')
+          const qr = require(process.env.RUNNER_TEMP + '/qr/node_modules/qrcode-generator')(0, 'M')
+          const { publicURL, QR } = require('./src/brand.js')
+          const url = 'https://jesset-art.github.io/cdtu-pidu-4k/'
+          qr.addData(url)
+          qr.make()
+          const svg = qr.createSvgTag({ cellSize: 1, margin: 4, scalable: true })
+            .replace('<svg ', '<svg role="img" aria-label="郫都校区公开链接二维码" shape-rendering="crispEdges" ')
+          const brand = fs.readFileSync('src/brand.js', 'utf8')
+            .replace(publicURL, url).replace(JSON.stringify(QR), () => JSON.stringify(svg))
+          const html = fs.readFileSync('src/template.html', 'utf8').replace(publicURL, url)
+          if (!brand.includes(JSON.stringify(svg)) || !brand.includes(url) ||
+              !html.includes('property="og:image" content="' + url + 'campus.jpg')) {
+            throw new Error('Check the share URL, QR code and social preview image')
+          }
+          fs.writeFileSync('src/brand.js', brand)
+          fs.writeFileSync('src/template.html', html)
+          NODE
+      - run: npm run build
+      - run: npm test
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
